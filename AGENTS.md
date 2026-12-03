@@ -59,3 +59,10 @@ Use plain language and include enough context that the user need not open reposi
 
 For “Refresh NBA data”, follow `machine-learning/nba/AGENTS.md` and its guarded
 manual workflow. Run on the Mac; never substitute a GitHub Action or scheduler.
+
+## Proactive change management and continuous improvement
+
+- Follow [STANDARDS.md](STANDARDS.md) for shared coding conventions.
+- Before a change with downstream effects, flag what it could affect: dependent code, data, tests, documentation, or deployment. For changes that are hard to undo, propose how to verify the change and roll it back.
+- Learn from corrections and review feedback. When a problem repeats, identify the cause and propose a concrete fix, such as a test, checklist, or skill update.
+- Get explicit approval before editing governing instructions, changing approval gates, or expanding permissions.
