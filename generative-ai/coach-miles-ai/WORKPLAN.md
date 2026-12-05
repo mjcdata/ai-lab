@@ -16,6 +16,8 @@
 - [ ] Develop and review each skill using synthetic scenarios.
 - [ ] Resolve overlapping responsibilities and agree on how skill outputs are shared.
 
+**Training pilot:** [Training](skills/training/SKILL.md) now defines when to ask, adjust, or keep a workout. Reviewed independently with three fictional cases. Runtime routing and other skills remain out of scope for this pilot.
+
 **Approval checkpoint** — Review each skill independently. Approve the skill set and proposed integration scope before Phase 3.
 
 ## Phase 3 — Agent and data integration
