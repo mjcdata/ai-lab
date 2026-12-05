@@ -30,12 +30,12 @@ The [Phase 2 review](artifacts/phase-2.md) records ten guided walkthroughs for t
 
 The [Phase 3 review](artifacts/phase-3.md) records 12 passing smoke checks and the prototype’s limitations. No external integration was started.
 
-**Approval checkpoint** — Approve the integrated scope and validation plan before Phase 4.
+**Approval checkpoint** — MJ authorized Phase 4 validation of the offline prototype. No human-runner data, integrations, or deployment were authorized.
 
 ## Phase 4 — Testing and validation
 
-- [ ] Evaluate routing, plan adaptation, and conflicting or missing context using synthetic runner scenarios.
-- [ ] Check coaching boundaries, privacy handling, and consistency across skills.
-- [ ] Document findings and unresolved limitations.
+- [x] Evaluate routing, plan adaptation, and conflicting or missing context using synthetic runner scenarios.
+- [x] Check coaching boundaries, privacy handling, and consistency across skills in the offline prototype.
+- [x] Document findings and unresolved limitations in the [Phase 4 validation report](artifacts/phase-4.md).
 
 **Approval checkpoint** — Review the evidence and decide whether the coach is ready for use.

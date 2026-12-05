@@ -36,4 +36,4 @@ Permanent instructions live in Git. Current runner context, such as recent worko
 | [Race preparation](skills/race-preparation/SKILL.md) | Prepare for a target event with pacing and race-week planning. |
 | [Accountability](skills/accountability/SKILL.md) | Review commitments and agree on a manageable next step. |
 
-See the [Phase 2 review](artifacts/phase-2.md), [Phase 3 review](artifacts/phase-3.md), and [work plan](WORKPLAN.md) for progress, verification, and approval checkpoints.
+See the [Phase 2 review](artifacts/phase-2.md), [Phase 3 review](artifacts/phase-3.md), [Phase 4 validation](artifacts/phase-4.md), and [work plan](WORKPLAN.md) for progress, verification, and approval checkpoints.

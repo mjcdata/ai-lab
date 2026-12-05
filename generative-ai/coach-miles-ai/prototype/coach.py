@@ -1,6 +1,7 @@
 """Offline Coach Miles prototype for fictional runner scenarios."""
 from dataclasses import dataclass
 from enum import Enum
+from math import isfinite
 from pathlib import Path
 
 
@@ -57,12 +58,21 @@ def route(scenario: Scenario) -> tuple[Topic, ...]:
 
 
 def _data(s: Scenario) -> str:
-    if not s.recent_runs or any(run.kilometres <= 0 or run.minutes <= 0 for run in s.recent_runs):
-        return "Data: What comparable runs did you record, with valid distance and moving time?"
-    seconds = round(
-        60 * sum(run.minutes for run in s.recent_runs)
-        / sum(run.kilometres for run in s.recent_runs)
-    )
+    missing = "Data: What comparable runs did you record, with valid distance and moving time?"
+    if not s.recent_runs or any(
+        not isfinite(value) or value <= 0
+        for run in s.recent_runs
+        for value in (run.kilometres, run.minutes)
+    ):
+        return missing
+    distance = sum(run.kilometres for run in s.recent_runs)
+    duration = sum(run.minutes for run in s.recent_runs)
+    if not isfinite(distance) or not isfinite(duration):
+        return missing
+    pace_seconds = duration / distance * 60
+    if not isfinite(pace_seconds):
+        return missing
+    seconds = round(pace_seconds)
     minutes, seconds = divmod(seconds, 60)
     return (
         f"Data: {len(s.recent_runs)} comparable recorded run(s) average "
@@ -103,6 +113,8 @@ def _training(s: Scenario, constraint: str | None) -> str:
     if s.workout is None:
         return "Workout: What session are you considering?"
     w = s.workout
+    if not isfinite(w.minutes) or w.minutes <= 0:
+        return "Workout: What's the planned duration for the session?"
     if w.hard and not w.familiar:
         return "Workout: What similar hard sessions have you completed recently?"
     if s.minutes_available < w.minutes:
@@ -147,12 +159,29 @@ def _contributions(s: Scenario) -> dict[Topic, str]:
     return {topic: handlers[topic]() for topic in route(s)}
 
 
+QUESTION_PRIORITY = (
+    Topic.TRAINING,
+    Topic.RACE,
+    Topic.DATA,
+    Topic.NUTRITION,
+    Topic.ACCOUNTABILITY,
+)
+
+
 def coach(scenario: Scenario) -> str:
-    """Return one response, with each selected skill contributing at most once."""
+    """Combine useful findings and ask at most one decision-changing question."""
     contributions = _contributions(scenario)
     if not contributions:
         return "What would you like help with for your next run?"
-    return "\n".join(contributions.values())
+    questions = {
+        topic for topic, contribution in contributions.items() if contribution.endswith("?")
+    }
+    first_question = next((topic for topic in QUESTION_PRIORITY if topic in questions), None)
+    return "\n".join(
+        contribution
+        for topic, contribution in contributions.items()
+        if topic not in questions or topic == first_question
+    )
 
 
 def skill_references(scenario: Scenario) -> tuple[str, ...]:
