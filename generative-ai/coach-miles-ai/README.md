@@ -2,15 +2,17 @@
 
 Coach Miles is a library of six portable Markdown skills for running coaching. Use them with a language model that can read the instructions. Coach Miles does not provide a chatbot, app, or separate runtime, and does not require a specific model or provider.
 
-## Use a skill
+## Start with the repository
 
-1. Open [the shared coaching instructions](AGENTS.md) and the `SKILL.md` for the task you want help with.
-2. If your LLM tool supports skill loading, use its normal mechanism and provide the shared instructions. Otherwise, paste both documents into the same conversation and ask the model to apply them. No terminal setup is needed for the paste-in workflow.
-3. Provide only the context needed for that request. When comparing models, use the same written instructions and fictional scenario. Confirm that each model follows the same decision rules; wording may differ.
+Give a repo-capable LLM the Coach Miles project link or its [entry instructions](AGENTS.md), then describe what you need in plain language. The LLM reads `AGENTS.md`, checks the skill descriptions below, and loads the relevant `SKILL.md` files itself. For a request that spans several skills, it combines their guidance in one answer. The runner does not have to know or choose any skill names.
 
-For example, load the Training skill and ask: “A fictional runner wants to replace an easy run with intervals. They feel ready and have enough time, but we don’t know their recent hard workouts. Apply the Training skill and tell me the next step.” The expected behavior is to ask one focused question about recent training before suggesting intervals.
+**Copy-ready prompt**
 
-## Skills
+> Use Coach Miles AI from https://github.com/mjcdata/ai-lab/tree/main/generative-ai/coach-miles-ai. Read the Coach Miles `AGENTS.md` first. Choose and load the relevant skills yourself, then help me with this running question: [describe what you need].
+
+If the LLM cannot open repository links, give it a local checkout or upload the complete Coach Miles folder if your tool supports file access. It should select from the same skills. A link by itself does not give access to a tool that cannot read it.
+
+## Skill index for the LLM
 
 | Skill | Role |
 | --- | --- |
