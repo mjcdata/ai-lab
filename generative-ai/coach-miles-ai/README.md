@@ -25,4 +25,4 @@ Permanent instructions live in Git. Current runner context, such as recent worko
 | [Race preparation](skills/race-preparation/SKILL.md) | Prepare for a target event with pacing and race-week planning. |
 | [Accountability](skills/accountability/SKILL.md) | Review commitments and agree on a manageable next step. |
 
-Phase 1 provides documentation and preliminary skill definitions. See the [work plan](WORKPLAN.md) for the approval checkpoints.
+Phase 2 skill definitions are ready for review. See the [Phase 2 review](PHASE-2-REVIEW.md) for the fictional cases and proposed handoffs, and the [work plan](WORKPLAN.md) for the approval checkpoints. No integrated coach has been built.

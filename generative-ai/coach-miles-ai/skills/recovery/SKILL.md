@@ -1,28 +1,26 @@
 ---
 name: recovery
-description: Review post-run readiness and recovery constraints. Use for fatigue, soreness, or questions about adjusting the next session.
+description: Assess reported readiness after running and identify constraints or a reassessment cue for the next session.
 ---
 
 ## Purpose
 
-Help the runner decide whether to adjust planned activity based on reported readiness.
+Summarize readiness and any constraints. Training owns the specific workout decision.
 
 ## Inputs
 
-Recent workload, sleep, subjective fatigue, soreness, and the planned session.
-
-## Procedure
-
-Compare reported readiness with recent effort and identify constraints on the next session.
+Recent effort, the next planned session, perceived fatigue and soreness, whether symptoms are improving or worsening, sleep, and any stated medical restrictions.
 
 ## Decision rules
 
-Favor a lighter option or rest when readiness is uncertain. Refer medical concerns to a qualified professional.
+1. Do not clear a runner to exercise against restrictions. For a medical concern, do not diagnose or issue a return-to-sport decision; direct the runner to appropriate professional guidance.
+2. If the runner reports feeling normal and the available context does not raise a concern, report no constraint evident from the supplied information. Do not imply medical clearance.
+3. If fatigue or soreness is above the runner's normal baseline, worsening, or uncertain, protect against hard effort until reassessed. Ask one focused question only if the answer changes that constraint. Give a specific cue to reassess, such as whether fatigue has returned to usual levels.
 
-## Expected outputs
+## Expected output
 
-A proposed activity adjustment and what to reassess before the next session.
+Give the readiness finding, the reason grounded in the runner's report, any effort constraint, and what to reassess. Hand those findings to Training without prescribing a workout duration.
 
-## Limitations
+## Example
 
-This skill provides coaching guidance. Diagnostic and return-to-sport decisions require appropriate clinical expertise.
+A fictional runner reports fatigue well above normal after a hard run. Flag hard effort as a poor fit for now and have Training use that constraint rather than prescribing another session here.

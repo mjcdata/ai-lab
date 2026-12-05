@@ -12,13 +12,13 @@
 
 ## Phase 2 — Individual skill development
 
-- [ ] Define the input, output, and decision criteria for each skill independently.
-- [ ] Develop and review each skill using synthetic scenarios.
-- [ ] Resolve overlapping responsibilities and agree on how skill outputs are shared.
+- [x] Define the inputs, outputs, and decision criteria for all six skills independently.
+- [x] Develop and review each skill with fictional scenarios.
+- [x] Document the proposed boundaries and handoffs between skills.
 
-**Training pilot:** [Training](skills/training/SKILL.md) now defines when to ask, adjust, or keep a workout. Reviewed independently with three fictional cases. Runtime routing and other skills remain out of scope for this pilot.
+The [Phase 2 review](PHASE-2-REVIEW.md) records ten guided walkthroughs for the five skills developed after the [Training pilot](skills/training/SKILL.md), plus four overlap checks. Runtime behavior was not tested in this phase.
 
-**Approval checkpoint** — Review each skill independently. Approve the skill set and proposed integration scope before Phase 3.
+**Approval checkpoint** — Phase 2 is ready for MJ to review. Agree on the skill set, handoffs, and proposed integration scope before starting Phase 3.
 
 ## Phase 3 — Agent and data integration
 
