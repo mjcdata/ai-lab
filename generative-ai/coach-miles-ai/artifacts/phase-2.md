@@ -90,4 +90,4 @@ Keep handoffs short: Data Analysis gives the observation and uncertainty; Recove
 
 ## Recommendation and stop point
 
-Review the six skill definitions and these boundaries. If they look right, consider a separately approved text-only prototype with fictional inputs to test routing and conflicts before considering any integration. No personal data, runtime implementation, integrations, or deployment are part of this phase.
+Use the [paste-in workflow](../README.md#use-a-skill) to try the shared coaching instructions and the individual skills in two different LLMs. Use the same fictional cases and compare the decisions, questions, and coaching boundaries rather than exact wording. No cross-model evaluation was run during Phase 2.

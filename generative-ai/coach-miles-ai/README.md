@@ -1,31 +1,16 @@
 # Coach Miles AI
 
-Coach Miles AI is an adaptive running coach. It aims to help runners make practical training decisions as their fitness, health, availability, goals, and race schedule change.
+Coach Miles is a library of six portable Markdown skills for running coaching. Use them with a language model that can read the instructions. Coach Miles does not provide a chatbot, app, or separate runtime, and does not require a specific model or provider.
 
-## Run locally
+## Use a skill
 
-From this project directory, use Python 3.10 or newer. No installation, API key, or data download is needed.
+1. Open [the shared coaching instructions](AGENTS.md) and the `SKILL.md` for the task you want help with.
+2. If your LLM tool supports skill loading, use its normal mechanism and provide the shared instructions. Otherwise, paste both documents into the same conversation and ask the model to apply them. No terminal setup is needed for the paste-in workflow.
+3. Provide only the context needed for that request. When comparing models, use the same written instructions and fictional scenario. Confirm that each model follows the same decision rules; wording may differ.
 
-```sh
-python3 prototype/run.py race-week
-python3 -m unittest discover -s prototype -v
-```
+For example, load the Training skill and ask: “A fictional runner wants to replace an easy run with intervals. They feel ready and have enough time, but we don’t know their recent hard workouts. Apply the Training skill and tell me the next step.” The expected behavior is to ask one focused question about recent training before suggesting intervals.
 
-Try `low-readiness`, `missing-context`, or `restriction` instead of `race-week`. Add `--show-skills` to see the selected Markdown references. The prototype runs checked-in fictional scenarios using rules, not a language model.
-
-## Objectives
-
-- Translate a runner's current circumstances into manageable training and recovery choices.
-- Explain how recent training and runner feedback affect the next recommendation.
-- Develop and review each coaching capability independently.
-
-## Architecture
-
-[AGENTS.md](AGENTS.md) defines the coach's role, shared coaching principles, and how to select skills. Each skill has a focused purpose and describes its inputs, decisions, and outputs. The coach combines relevant skill outputs into one recommendation when a request spans several areas.
-
-Permanent instructions live in Git. Current runner context, such as recent workouts, health constraints, and race dates, is supplied during use. Keep personal health information out of repository files, fixtures, commits, and review materials. Apple Health is a candidate for future integration, subject to approval of access, consent, and data handling.
-
-## Intended capabilities
+## Skills
 
 | Skill | Role |
 | --- | --- |
@@ -36,4 +21,4 @@ Permanent instructions live in Git. Current runner context, such as recent worko
 | [Race preparation](skills/race-preparation/SKILL.md) | Prepare for a target event with pacing and race-week planning. |
 | [Accountability](skills/accountability/SKILL.md) | Review commitments and agree on a manageable next step. |
 
-See the [Phase 2 review](artifacts/phase-2.md), [Phase 3 review](artifacts/phase-3.md), [Phase 4 validation](artifacts/phase-4.md), and [work plan](WORKPLAN.md) for progress, verification, and approval checkpoints.
+See the [skill review](artifacts/phase-2.md) for guided walkthroughs and the [work plan](WORKPLAN.md) for cross-model validation. The walkthroughs did not establish that different LLMs behave the same way.
