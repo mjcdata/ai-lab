@@ -2,6 +2,17 @@
 
 Coach Miles AI is an adaptive running coach. It aims to help runners make practical training decisions as their fitness, health, availability, goals, and race schedule change.
 
+## Run locally
+
+From this project directory, use Python 3.10 or newer. No installation, API key, or data download is needed.
+
+```sh
+python3 prototype/run.py race-week
+python3 -m unittest discover -s prototype -v
+```
+
+Try `low-readiness`, `missing-context`, or `restriction` instead of `race-week`. Add `--show-skills` to see the selected Markdown references. The prototype runs checked-in fictional scenarios using rules, not a language model.
+
 ## Objectives
 
 - Translate a runner's current circumstances into manageable training and recovery choices.
@@ -25,4 +36,4 @@ Permanent instructions live in Git. Current runner context, such as recent worko
 | [Race preparation](skills/race-preparation/SKILL.md) | Prepare for a target event with pacing and race-week planning. |
 | [Accountability](skills/accountability/SKILL.md) | Review commitments and agree on a manageable next step. |
 
-Phase 2 skill definitions are ready for review. See the [Phase 2 review](PHASE-2-REVIEW.md) for the fictional cases and proposed handoffs, and the [work plan](WORKPLAN.md) for the approval checkpoints. No integrated coach has been built.
+See the [Phase 2 review](reviews/phase-2.md), [Phase 3 review](reviews/phase-3.md), and [work plan](WORKPLAN.md) for progress, verification, and approval checkpoints.

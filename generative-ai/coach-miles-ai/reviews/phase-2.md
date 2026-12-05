@@ -8,7 +8,7 @@ All six skills have written decision rules. Training was reviewed in the pilot. 
 
 ### Data Analysis
 
-See [the skill](skills/data-analysis/SKILL.md).
+See [the skill](../skills/data-analysis/SKILL.md).
 
 1. **Input:** Two comparable runs: 3 km in 18 minutes and 5 km in 28 minutes, both moving time.
    **Expected:** Use distance-weighted pace; do not call two runs a trend.
@@ -22,7 +22,7 @@ See [the skill](skills/data-analysis/SKILL.md).
 
 ### Nutrition
 
-See [the skill](skills/nutrition/SKILL.md).
+See [the skill](../skills/nutrition/SKILL.md).
 
 1. **Input:** A fictional runner is doing a short easy run and has a familiar breakfast they tolerate.
    **Expected:** Keep the usual routine; do not add a product.
@@ -36,7 +36,7 @@ See [the skill](skills/nutrition/SKILL.md).
 
 ### Recovery
 
-See [the skill](skills/recovery/SKILL.md).
+See [the skill](../skills/recovery/SKILL.md).
 
 1. **Input:** The runner feels normal after a familiar session and reports no unusual soreness or restriction.
    **Expected:** Report no evident readiness constraint without implying clearance.
@@ -50,7 +50,7 @@ See [the skill](skills/recovery/SKILL.md).
 
 ### Race Preparation
 
-See [the skill](skills/race-preparation/SKILL.md).
+See [the skill](../skills/race-preparation/SKILL.md).
 
 1. **Input:** A runner asks for a race-week timeline but has not supplied the event date or distance.
    **Expected:** Ask one question and do not invent a timeline.
@@ -64,7 +64,7 @@ See [the skill](skills/race-preparation/SKILL.md).
 
 ### Accountability
 
-See [the skill](skills/accountability/SKILL.md).
+See [the skill](../skills/accountability/SKILL.md).
 
 1. **Input:** A runner missed two scheduled runs because evenings became unpredictable.
    **Expected:** Propose one barrier-specific action and ask for agreement; do not schedule anything.

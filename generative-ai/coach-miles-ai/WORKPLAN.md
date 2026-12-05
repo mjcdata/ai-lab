@@ -16,15 +16,17 @@
 - [x] Develop and review each skill with fictional scenarios.
 - [x] Document the proposed boundaries and handoffs between skills.
 
-The [Phase 2 review](PHASE-2-REVIEW.md) records ten guided walkthroughs for the five skills developed after the [Training pilot](skills/training/SKILL.md), plus four overlap checks. Runtime behavior was not tested in this phase.
+The [Phase 2 review](reviews/phase-2.md) records ten guided walkthroughs for the five skills developed after the [Training pilot](skills/training/SKILL.md), plus four overlap checks. Runtime behavior was not tested in this phase.
 
-**Approval checkpoint** — Phase 2 is ready for MJ to review. Agree on the skill set, handoffs, and proposed integration scope before starting Phase 3.
+**Approval checkpoint** — MJ authorized the Phase 3 text-only prototype with fictional runners. Additional integrations remain a separate decision.
 
 ## Phase 3 — Agent and data integration
 
-- [ ] Choose an agent runtime and define how it selects skills and passes temporary runner context.
-- [ ] Integrate skills with runner-supplied context and verify handoffs.
-- [ ] Evaluate Apple Health as a potential data source. Obtain explicit approval for any connection and its consent, data access, and retention design.
+- [x] Choose an offline, rules-based text runtime for fictional scenarios.
+- [x] Integrate six coaching roles with temporary context and verify representative handoffs.
+- [ ] Deferred: evaluate Apple Health only if MJ asks to include it. Any connection, data access, and retention design require separate approval.
+
+The [Phase 3 review](reviews/phase-3.md) records 12 passing smoke checks and the prototype’s limitations. No external integration was started.
 
 **Approval checkpoint** — Approve the integrated scope and validation plan before Phase 4.
 
