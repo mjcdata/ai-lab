@@ -14,7 +14,8 @@
 
 ## Code Standards
 - Give each module one clear responsibility. Apply SOLID where it makes code easier to change or test. Add an abstraction only when it solves a concrete problem.
-- Use descriptive names and run the checks relevant to the behavior changed.
+- Name files that perform an action with a verb and what it acts on (for example, `calculate_awards.py`). Name data files and templates for what they contain. Follow the language’s naming conventions.
+- Run the checks relevant to the behavior changed.
 
 ## Skill Standards
 - Give each skill one job. Document when to use it, required inputs, expected output, and what to do when information is missing. Include at least one example to check its behavior.
