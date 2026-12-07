@@ -9,7 +9,7 @@
 - **Reliability:** Verify behavior before calling a change done.
 
 ## Project Standards
-- Keep `README.md`, `AGENTS.md`, and `STANDARDS.md` at the repo root. Add directories like `src/`, `tests/`, `skills/`, or `docs/` only when needed. Use lowercase and hyphens for directory names unless the ecosystem requires otherwise.
+- Keep `README.md` and `AGENTS.md` at the repo root. A separate root `STANDARDS.md` is not required. Add directories like `src/`, `tests/`, `skills/`, or `docs/` only when needed. Use lowercase and hyphens for directory names unless the ecosystem requires otherwise.
 - Use the ecosystem's standard dependency tool. Keep dependencies minimal, avoid overlapping libraries, commit lockfiles where appropriate, and review dependencies for maintenance and security.
 
 ## Code Standards
@@ -21,7 +21,7 @@
 
 ## Documentation Standards
 - Use `README.md` to explain what the project does and where to start. If it runs locally, include a quick start or link to setup instructions, even when there's a live demo. Add other sections only when they help the reader.
-- Use `AGENTS.md` for repo-specific operating instructions. Link to `STANDARDS.md` for shared rules instead of repeating them.
+- Use `AGENTS.md` for repo-specific operating instructions. Add a one-line link to the shared Coding Standards instead of copying them into each repo.
 
 ## Workflow Standards
 - Keep changes small, run relevant checks, and ask before materially changing scope, architecture, cost, or deployment. Follow the repo's `AGENTS.md` for commits, PRs, and merges.
