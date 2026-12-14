@@ -168,3 +168,5 @@ details{padding:13px 14px}
 .advanced-comparison div { display: flex; gap: 8px; flex-wrap: wrap; }
 .advanced-comparison dt { font-weight: 700; }
 .advanced-comparison dd { margin: 0; }
+
+.method-note { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0 0 16px; }

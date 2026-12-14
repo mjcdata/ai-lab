@@ -56,7 +56,7 @@ export default function Home() {
         if (!previewEnabled) return baseline;
         const advanced = await loadAdvancedPreview(selected.player_id, controller.signal);
         if (!advanced) {
-          throw new Error("This player does not have all three advanced stats in this preview.");
+          return { ...baseline, advancedUnavailable: true };
         }
         return { ...baseline, comparisons: advanced.comparisons, candidate_count: advanced.candidateCount };
       })
@@ -105,7 +105,6 @@ export default function Home() {
           resultHeadingRef={resultHeadingRef}
           mode={mode}
           result={result}
-          previewEnabled={previewEnabled}
           loading={loading}
           error={error}
           onRetry={() => {

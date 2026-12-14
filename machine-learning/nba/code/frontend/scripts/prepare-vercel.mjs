@@ -31,14 +31,25 @@ export async function prepareVercel(source, destination) {
     const checksums={};let bytes=0;
     for (const path of inventory) {
       const generated=path==='LICENSE.txt' || /^(?:index|404|_not-found)\.(?:html|txt)$/.test(path) || /^(?:_not-found\/)?__next[^/]*\.txt$/.test(path) || /^_next\/static\/[A-Za-z0-9_./-]+\.(?:js|css|woff2?|ttf|svg|png|jpg|webp|ico)$/.test(path);
-      if (path.split('/').some(p=>p.startsWith('.')) || (!snapshotPaths.has(path) && !generated)) throw new Error(`Unexpected public file: ${path}`);
+      const advanced = path === "true-shooting-preview.json" && process.env.NEXT_PUBLIC_NBA_ADVANCED_PREVIEW === "1";
+      if (path.split('/').some(p=>p.startsWith('.')) || (!snapshotPaths.has(path) && !generated && !advanced)) throw new Error(`Unexpected public file: ${path}`);
       const payload=await readFile(join(source,path));const text=payload.toString('utf8');
+      if (advanced) {
+        const artifact = JSON.parse(text);
+        const players = JSON.parse(await readFile(join(source,release,'players.json')));
+        const roster = new Set(players.map(player => player.player_id));
+        const ids = Object.keys(artifact.players ?? {});
+        if (artifact.snapshotId !== manifest.snapshot_id || artifact.weight !== 0.25 ||
+            artifact.metrics?.join(',') !== 'TS%,AST/TO,USG%' || ids.length === 0 ||
+            ids.length !== artifact.coverage?.[manifest.season]?.usage ||
+            ids.some(id => !roster.has(id))) throw new Error('Advanced data must cover every eligible player in this snapshot');
+      }
       if (/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|sk-proj-[A-Za-z0-9_-]{20,}|\/Users\/[^/\s]+\/|\/private\/tmp\//.test(text)) throw new Error(`Private material detected in ${path}`);
       await mkdir(join(publicDir,path,'..'),{recursive:true});await cp(join(source,path),join(publicDir,path));
       if (hash(await readFile(join(publicDir,path)))!==hash(payload)) throw new Error('Export changed while copying');
       checksums[path]=hash(payload);bytes+=payload.length;
     }
-    for(const path of ['index.html','404.html',...snapshotPaths]) if(!checksums[path]) throw new Error(`Missing public file: ${path}`);
+    for(const path of ['index.html','404.html',...snapshotPaths, ...(process.env.NEXT_PUBLIC_NBA_ADVANCED_PREVIEW === '1' ? ['true-shooting-preview.json'] : [])]) if(!checksums[path]) throw new Error(`Missing public file: ${path}`);
     // Confirm the export's source snapshot was not activated/changed mid-copy.
     const pointer=JSON.parse(await readFile(join(publicDir,'snapshots/current.json')));
     if(pointer.snapshot_id!==manifest.snapshot_id || hash(await readFile(join(publicDir,`${release}/manifest.json`)))!==pointer.manifest_sha256) throw new Error('Snapshot changed during packaging');

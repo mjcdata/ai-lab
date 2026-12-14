@@ -9,7 +9,6 @@ export function ComparisonResults({
   loading,
   error,
   onRetry,
-  previewEnabled,
 }) {
   return (
     <section className="results" aria-label="Player comparisons" aria-busy={loading}>
@@ -34,7 +33,7 @@ export function ComparisonResults({
         <div className="empty" role="status">
           <div className="spinner" />
           <h2>Finding statistical neighbors…</h2>
-          <p>{previewEnabled ? "Comparing nine statistics standardized within each season." : "Comparing six statistics standardized within each season."}</p>
+          <p>Comparing statistics standardized within each season.</p>
         </div>
       )}
       {error && (
@@ -73,6 +72,9 @@ export function ComparisonResults({
               ))}
             </dl>
           </div>
+          {result.advancedUnavailable && (
+            <p className="method-note">This player doesn’t have all three advanced stats. These matches use the six per-36 stats instead.</p>
+          )}
           <div className="summary">
             <span>
               {result.comparisons.length} closest comparisons{" "}

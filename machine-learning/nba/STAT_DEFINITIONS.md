@@ -48,7 +48,7 @@ The ranking uses `distance = √Σ(weight × (player z − match z)²)`. The
 six per-36 stats each have weight 1.0; the three new stats each have weight
 0.25 in the review. Lower distance means a closer statistical match, not a
 better player. Missing inputs or zero denominators are not filled with zero.
-The advanced review leaves profiles with an undefined or unavailable advanced
+The full current player index stays searchable. Players missing an advanced stat get their original six-stat ranking, with a note explaining why. The nine-stat ranking leaves profiles with an undefined or unavailable advanced
 stat out of its rankings.
 
 Sources: [NBA Stats Glossary](https://www.nba.com/stats/help/glossary) for stat

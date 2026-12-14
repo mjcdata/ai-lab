@@ -9,7 +9,7 @@ export function SiteFooter({ advancedPreview = false }) {
       </p>
       <span>
         2026–27 players compared with historical seasons. {advancedPreview
-          ? "All three advanced stats are included in this review. Position and age are not included."
+          ? "Players without all three advanced stats use the six per-36 stats. Position and age are not included."
           : "No shooting efficiency, position or age features."} Distance is not a probability or prediction.
       </span>
       <p>Statistics source: <a href="https://www.nba.com/stats">NBA.com</a>. Independent research project.</p>
