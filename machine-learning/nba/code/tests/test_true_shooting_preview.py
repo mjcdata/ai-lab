@@ -2,30 +2,40 @@ import math
 import unittest
 
 from nba_player_similarity.preparation import FEATURES
-from nba_player_similarity.true_shooting_preview import compare, true_shooting
+from nba_player_similarity.true_shooting_preview import compare, estimates, scale_metrics
 
 
-class TrueShootingPreview(unittest.TestCase):
-    def test_season_totals_include_zero_attempt_games(self):
-        self.assertAlmostEqual(true_shooting([
-            dict(PLAYER_ID=1, PTS=10, FGA=5, FTA=2),
-            dict(PLAYER_ID=1, PTS=0, FGA=0, FTA=0),
-            dict(PLAYER_ID=2, PTS=2, FGA=None, FTA=2),
-        ])["1"], 1000 / 11.76)
-        self.assertEqual(true_shooting([dict(PLAYER_ID=3, PTS=0, FGA=0, FTA=0)]), {})
+def player(pid, season, z=0):
+    return dict(PLAYER_ID=str(pid), name=str(pid), season=season, games=1,
+        cumulative_minutes=48, GAME_DATE="2026-11-01",
+        z={k: z if k == "PTS" else 0 for k in FEATURES},
+        per36={k: 1 for k in FEATURES})
 
-    def test_quarter_weight_can_change_rank_and_explains_distance(self):
-        def profile(pid, season, z):
-            return dict(PLAYER_ID=pid, name=pid, season=season, games=5,
-                cumulative_minutes=60, GAME_DATE="2026-11-01",
-                z={k: z if k == "PTS" else 0 for k in FEATURES},
-                per36={k: 1 for k in FEATURES})
-        target = profile("1", "2026-27", 0)
-        base_match = profile("2", "2025-26", 0)
-        ts_match = profile("3", "2024-25", 0.75)
-        shooting = {("2026-27", "1"): (55, 0), ("2025-26", "2"): (65, 2),
-                    ("2024-25", "3"): (55, 0)}
-        self.assertEqual(compare(target, [base_match, ts_match], shooting, 0)["comparisons"][0]["player_id"], "2")
-        result = compare(target, [base_match, ts_match], shooting)["comparisons"]
-        self.assertEqual(result[0]["player_id"], "3")
-        self.assertTrue(math.isclose(result[1]["distance"]**2, result[1]["trueShooting"]["contribution"]))
+
+class AdvancedPreview(unittest.TestCase):
+    def test_three_metrics_and_complete_team_game(self):
+        rows = [dict(PLAYER_ID=i, GAME_ID="1", TEAM_ID="T", MIN=48, PTS=20,
+                     AST=6, TOV=2, FGA=12, FTA=4, REB=3) for i in range(1, 6)]
+        row = estimates(rows, [player(1, "2026-27")])["1"]
+        self.assertAlmostEqual(row["TS%"], 100*20/(2*(12+.44*4)))
+        self.assertEqual(row["AST/TO"], 3)
+        self.assertAlmostEqual(row["USG%"], 20)
+        self.assertIsNone(estimates(rows[:-1], [player(1, "2026-27")])["1"]["USG%"])
+        rows[0]["TOV"] = 0
+        z = estimates(rows, [player(1, "2026-27")])["1"]
+        self.assertIsNone(z["AST/TO"])
+        self.assertGreater(z["USG%"], 0)
+
+    def test_requires_all_three_and_changes_rank(self):
+        raw = {"2026-27":{"1":{"TS%":55,"AST/TO":2,"USG%":20},
+                          "4":{"TS%":60,"AST/TO":0,"USG%":25},
+                          "5":{"TS%":50,"AST/TO":None,"USG%":26}}}
+        self.assertNotIn(("2026-27","5"),scale_metrics(raw))
+        p, old, new = player(1,"2026-27"),player(2,"2025-26"),player(3,"2024-25",.75)
+        d = {("2026-27","1"):((55,0),(2,0),(20,0)),
+             ("2025-26","2"):((65,2),(3,2),(30,2)),
+             ("2024-25","3"):((55,0),(2,0),(20,0))}
+        result = compare(p,[old,new],d)["comparisons"]
+        self.assertEqual(result[0]["player_id"],"3")
+        self.assertEqual([a["label"] for a in result[1]["advanced"]],["TS%","AST/TO","USG%"])
+        self.assertTrue(math.isclose(result[1]["distance"]**2,sum(a["contribution"] for a in result[1]["advanced"])))

@@ -37,19 +37,19 @@ export async function loadComparisons(playerId, mode, signal) {
   return result;
 }
 
-let trueShootingPromise;
-export async function loadTrueShooting(playerId, signal) {
+let advancedPromise;
+export async function loadAdvancedPreview(playerId, signal) {
   const { manifest } = await snapshot();
-  if (!trueShootingPromise) {
-    trueShootingPromise = json('/true-shooting-preview.json').catch(error => {
-      trueShootingPromise = undefined;
+  if (!advancedPromise) {
+    advancedPromise = json('/true-shooting-preview.json').catch(error => {
+      advancedPromise = undefined;
       throw error;
     });
   }
-  const preview = await trueShootingPromise;
+  const preview = await advancedPromise;
   signal?.throwIfAborted();
-  if (preview.snapshotId !== manifest.snapshot_id || preview.weight !== 0.25) {
-    throw new Error('True shooting is unavailable for this snapshot.');
+  if (preview.snapshotId !== manifest.snapshot_id || preview.weight !== 0.25 || preview.metrics?.join(",") !== "TS%,AST/TO,USG%") {
+    throw new Error('Advanced statistics are unavailable for this snapshot.');
   }
   return preview.players?.[playerId] ?? null;
 }

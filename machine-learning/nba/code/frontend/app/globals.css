@@ -164,6 +164,7 @@ details{padding:13px 14px}
 @media(prefers-reduced-motion:reduce){.player-option{transition:none}}
 .player-option.active:active{background:#203f4b}
 
-.true-shooting-control { margin-block: 1rem; }
-.true-shooting-control label { display: flex; gap: 0.5rem; align-items: center; width: fit-content; min-height: 44px; font-weight: 700; cursor: pointer; }
-.true-shooting-control small { display: block; }
+.advanced-comparison { margin-block: 12px; }
+.advanced-comparison div { display: flex; gap: 8px; flex-wrap: wrap; }
+.advanced-comparison dt { font-weight: 700; }
+.advanced-comparison dd { margin: 0; }

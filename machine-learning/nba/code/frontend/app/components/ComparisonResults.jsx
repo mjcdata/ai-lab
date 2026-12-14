@@ -10,9 +10,6 @@ export function ComparisonResults({
   error,
   onRetry,
   previewEnabled,
-  usingTrueShooting,
-  onToggleTrueShooting,
-  shootingNotice,
 }) {
   return (
     <section className="results" aria-label="Player comparisons" aria-busy={loading}>
@@ -37,7 +34,7 @@ export function ComparisonResults({
         <div className="empty" role="status">
           <div className="spinner" />
           <h2>Finding statistical neighbors…</h2>
-          <p>Comparing six statistics standardized within each season.</p>
+          <p>{previewEnabled ? "Comparing nine statistics standardized within each season." : "Comparing six statistics standardized within each season."}</p>
         </div>
       )}
       {error && (
@@ -76,16 +73,6 @@ export function ComparisonResults({
               ))}
             </dl>
           </div>
-          {previewEnabled && (
-            <div className="true-shooting-control">
-              <label>
-                <input type="checkbox" checked={usingTrueShooting} onChange={event => onToggleTrueShooting(event.target.checked)} />
-                Include true shooting
-              </label>
-              <small>Preview only · Quarter weight. Uses seasons with true-shooting data.</small>
-              {shootingNotice && <small role="status">{shootingNotice}</small>}
-            </div>
-          )}
           <div className="summary">
             <span>
               {result.comparisons.length} closest comparisons{" "}
@@ -97,7 +84,7 @@ export function ComparisonResults({
             <div className="error">
               <h3>No eligible comparisons</h3>
               <p>
-                No eligible historical player seasons have complete, reliable six-stat per-36 profiles.
+                No historical player seasons have the required statistics.
               </p>
             </div>
           )}

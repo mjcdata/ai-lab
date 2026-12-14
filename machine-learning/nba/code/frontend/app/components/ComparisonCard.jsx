@@ -9,14 +9,21 @@ function StatisticalExplanation({ comparison }) {
         Why this comparison? <span>+</span>
       </summary>
       <p>
-        {comparison.trueShooting
-          ? "The six original stats have equal weight. True shooting has quarter weight. All stats are standardized within each season."
+        {comparison.advanced
+          ? "The six original stats have equal weight. True shooting, assist-to-turnover ratio, and estimated usage each have quarter weight. All stats are standardized within each season."
           : "Each statistic has equal weight after standardization against its own season."} The contributions
         below sum to squared distance. They explain the calculation, not player
         quality.
       </p>
-      {comparison.trueShooting && (
-        <p>True shooting: {fmt(comparison.trueShooting.reference, 1)}% reference · {fmt(comparison.trueShooting.comparison, 1)}% match.</p>
+      {comparison.advanced && (
+        <dl className="advanced-comparison">
+          {comparison.advanced.map(stat => (
+            <div key={stat.label}>
+              <dt>{stat.label === "USG%" ? "USG% (est.)" : stat.label}</dt>
+              <dd>{fmt(stat.reference, stat.label === "AST/TO" ? 2 : 1)} · {fmt(stat.comparison, stat.label === "AST/TO" ? 2 : 1)} <small>(player · match)</small></dd>
+            </div>
+          ))}
+        </dl>
       )}
       <div className="contributions">
         {stats.map((s) => (
@@ -33,14 +40,14 @@ function StatisticalExplanation({ comparison }) {
             </strong>
           </div>
         ))}
-        {comparison.trueShooting && (
-          <div>
-            <span>TS%</span>
-            <meter aria-label="True shooting share of squared distance"
-              value={comparison.trueShooting.contribution} min="0" max={Math.max(comparison.distance ** 2, 0.001)} />
-            <strong>{fmt(comparison.trueShooting.contribution, 3)}</strong>
+        {comparison.advanced?.map(stat => (
+          <div key={stat.label}>
+            <span>{stat.label}</span>
+            <meter aria-label={stat.label + " share of squared distance"}
+              value={stat.contribution} min="0" max={Math.max(comparison.distance ** 2, 0.001)} />
+            <strong>{fmt(stat.contribution, 3)}</strong>
           </div>
-        )}
+        ))}
       </div>
     </details>
   );

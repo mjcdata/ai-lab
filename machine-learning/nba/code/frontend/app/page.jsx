@@ -5,7 +5,7 @@ import { Headline } from "./components/Headline";
 import { SiteFooter } from "./components/SiteFooter";
 import { PlayerSearch } from "./components/PlayerSearch";
 import { ComparisonResults } from "./components/ComparisonResults";
-import { searchPlayers, loadComparisons, loadTrueShooting } from "../lib/data";
+import { searchPlayers, loadComparisons, loadAdvancedPreview } from "../lib/data";
 
 export default function Home() {
   const [query, setQuery] = useState("");
@@ -17,10 +17,7 @@ export default function Home() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const previewEnabled = process.env.NEXT_PUBLIC_NBA_TS_PREVIEW === "1";
-  const [usingTrueShooting, setUsingTrueShooting] = useState(false);
-  const [shooting, setShooting] = useState(null);
-  const [shootingNotice, setShootingNotice] = useState("");
+  const previewEnabled = process.env.NEXT_PUBLIC_NBA_ADVANCED_PREVIEW === "1";
   const [retry, setRetry] = useState(0);
   const resultHeadingRef = useRef(null);
   const focusOnResultRef = useRef(false);
@@ -55,7 +52,15 @@ export default function Home() {
     setError("");
     setResult(null);
     loadComparisons(selected.player_id, mode, controller.signal)
-      .then(setResult)
+      .then(async baseline => {
+        if (!previewEnabled) return baseline;
+        const advanced = await loadAdvancedPreview(selected.player_id, controller.signal);
+        if (!advanced) {
+          throw new Error("This player does not have all three advanced stats in this preview.");
+        }
+        return { ...baseline, comparisons: advanced.comparisons, candidate_count: advanced.candidateCount };
+      })
+      .then(value => { if (!controller.signal.aborted) setResult(value); })
       .catch((err) => {
         if (err.name !== "AbortError") setError(err.message);
       })
@@ -63,31 +68,7 @@ export default function Home() {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [selected, mode, retry]);
-  useEffect(() => {
-    if (!usingTrueShooting || !result) return;
-    const controller = new AbortController();
-    setShootingNotice("Loading true shooting…");
-    loadTrueShooting(result.reference.PLAYER_ID, controller.signal)
-      .then(data => {
-        if (controller.signal.aborted) return;
-        setShooting(data ? { playerId: result.reference.PLAYER_ID, data } : null);
-        setShootingNotice(data ? "" : "True shooting is unavailable for this player. Showing the original matches.");
-      })
-      .catch(error => {
-        if (error.name !== "AbortError" && !controller.signal.aborted) {
-          setShootingNotice("Could not load true shooting. Showing the original matches.");
-        }
-      });
-    return () => controller.abort();
-  }, [result, usingTrueShooting]);
-  const shootingResult = usingTrueShooting && shooting?.playerId === result?.reference.PLAYER_ID
-    ? shooting?.data : null;
-  const shownResult = shootingResult ? {
-    ...result,
-    comparisons: shootingResult.comparisons,
-    candidate_count: shootingResult.candidateCount,
-  } : result;
+  }, [selected, mode, retry, previewEnabled]);
   useEffect(() => {
     const heading = resultHeadingRef.current;
     if (!result || !heading || !focusOnResultRef.current) return;
@@ -123,11 +104,8 @@ export default function Home() {
           selected={selected}
           resultHeadingRef={resultHeadingRef}
           mode={mode}
-          result={shownResult}
+          result={result}
           previewEnabled={previewEnabled}
-          usingTrueShooting={usingTrueShooting}
-          onToggleTrueShooting={setUsingTrueShooting}
-          shootingNotice={usingTrueShooting && !shootingResult ? shootingNotice : ""}
           loading={loading}
           error={error}
           onRetry={() => {
@@ -136,7 +114,7 @@ export default function Home() {
           }}
         />
       </div>
-      <SiteFooter trueShootingPreview={previewEnabled} />
+      <SiteFooter advancedPreview={previewEnabled} />
     </main>
   );
 }

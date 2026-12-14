@@ -1,23 +1,25 @@
-# True shooting preview
+# Advanced stats review
+The real app keeps its existing player search and match cards. In the review,
+true shooting, assist-to-turnover ratio, and estimated usage always affect the
+rankings. They each get quarter weight and display inside “Why this comparison?”
+The six per-36 features keep their existing weights. There is no toggle.
 
-This review uses the existing NBA Similarity page, search, match cards and
-per-36 table. The only new control sits under the selected player. The site
-still defaults to the six existing stats. True shooting adds 0.25 times its
-squared, season-standardized difference. The explanation shows the actual
-percentages and the weighted contribution. Seasons without usable true
-shooting are not eligible in the new mode.
+Usage is a box-score estimate, not exact on-court tracking. Team play totals
+are reconstructed from complete-looking team-game lineups. Require usable
+team totals for at least 95% of a player's minutes; do not use zero for a
+missing metric or for a ratio with a zero denominator. On the November 22
+snapshot, 442 of 472 current players and 18,337 of 19,134 historical profiles
+can use all three advanced metrics. Older seasons have larger gaps.
 
-From the NBA project directory, with the approved local raw cache and
-its matching snapshot already present:
+From the NBA project directory, with existing raw caches and matching snapshot:
 
 ```sh
 uv run --offline python -m nba_player_similarity.true_shooting_preview \
   --output code/frontend/public/true-shooting-preview.json
 cd code/frontend
-NEXT_PUBLIC_NBA_TS_PREVIEW=1 pnpm dev
+NEXT_PUBLIC_NBA_ADVANCED_PREVIEW=1 pnpm dev
 ```
 
-The optional repeatable `--sample 'Darius Acuff Jr.'` limits local review
-data to selected players. The snapshot ID must match the baseline, and
-the control is absent when the preview environment flag is unset. Do not
-commit generated files or enable Git-triggered deployment.
+The repeatable optional `--sample` argument limits review data. Do not commit
+that generated file or enable Git auto-deployment. When the review flag is
+off, the deployed six-stat behavior does not change.
