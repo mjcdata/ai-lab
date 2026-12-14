@@ -9,10 +9,15 @@ function StatisticalExplanation({ comparison }) {
         Why this comparison? <span>+</span>
       </summary>
       <p>
-        Each statistic has equal weight after standardization against its own season. The contributions
+        {comparison.trueShooting
+          ? "The six original stats have equal weight. True shooting has quarter weight. All stats are standardized within each season."
+          : "Each statistic has equal weight after standardization against its own season."} The contributions
         below sum to squared distance. They explain the calculation, not player
         quality.
       </p>
+      {comparison.trueShooting && (
+        <p>True shooting: {fmt(comparison.trueShooting.reference, 1)}% reference · {fmt(comparison.trueShooting.comparison, 1)}% match.</p>
+      )}
       <div className="contributions">
         {stats.map((s) => (
           <div key={s}>
@@ -28,6 +33,14 @@ function StatisticalExplanation({ comparison }) {
             </strong>
           </div>
         ))}
+        {comparison.trueShooting && (
+          <div>
+            <span>TS%</span>
+            <meter aria-label="True shooting share of squared distance"
+              value={comparison.trueShooting.contribution} min="0" max={Math.max(comparison.distance ** 2, 0.001)} />
+            <strong>{fmt(comparison.trueShooting.contribution, 3)}</strong>
+          </div>
+        )}
       </div>
     </details>
   );

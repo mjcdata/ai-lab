@@ -9,6 +9,10 @@ export function ComparisonResults({
   loading,
   error,
   onRetry,
+  previewEnabled,
+  usingTrueShooting,
+  onToggleTrueShooting,
+  shootingNotice,
 }) {
   return (
     <section className="results" aria-label="Player comparisons" aria-busy={loading}>
@@ -72,6 +76,16 @@ export function ComparisonResults({
               ))}
             </dl>
           </div>
+          {previewEnabled && (
+            <div className="true-shooting-control">
+              <label>
+                <input type="checkbox" checked={usingTrueShooting} onChange={event => onToggleTrueShooting(event.target.checked)} />
+                Include true shooting
+              </label>
+              <small>Preview only · Quarter weight. Uses seasons with true-shooting data.</small>
+              {shootingNotice && <small role="status">{shootingNotice}</small>}
+            </div>
+          )}
           <div className="summary">
             <span>
               {result.comparisons.length} closest comparisons{" "}

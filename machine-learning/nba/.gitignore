@@ -15,3 +15,4 @@ code/frontend/.env*
 code/frontend/public/snapshots/
 code/frontend/public/.snapshot-stage-*/
 code/frontend/.vercel/
+code/frontend/public/true-shooting-preview.json

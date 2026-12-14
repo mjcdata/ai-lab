@@ -36,3 +36,20 @@ export async function loadComparisons(playerId, mode, signal) {
   if (result.reference?.PLAYER_ID !== playerId || result.mode !== mode || result.season !== manifest.season) throw new Error('Snapshot result identity mismatch.');
   return result;
 }
+
+let trueShootingPromise;
+export async function loadTrueShooting(playerId, signal) {
+  const { manifest } = await snapshot();
+  if (!trueShootingPromise) {
+    trueShootingPromise = json('/true-shooting-preview.json').catch(error => {
+      trueShootingPromise = undefined;
+      throw error;
+    });
+  }
+  const preview = await trueShootingPromise;
+  signal?.throwIfAborted();
+  if (preview.snapshotId !== manifest.snapshot_id || preview.weight !== 0.25) {
+    throw new Error('True shooting is unavailable for this snapshot.');
+  }
+  return preview.players?.[playerId] ?? null;
+}

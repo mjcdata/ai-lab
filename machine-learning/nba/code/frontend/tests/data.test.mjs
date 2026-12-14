@@ -34,3 +34,15 @@ test('build staging checks every asset and preserves previous assets on validati
  await prepareSnapshot(source,publicDir);const before=await readFile(join(publicDir,'snapshots/current.json'));await writeFile(join(release,'results/per36/1.json'),'corrupt');await assert.rejects(prepareSnapshot(source,publicDir),/checksum/);assert.deepEqual(await readFile(join(publicDir,'snapshots/current.json')),before);assert.equal((await readFile(join(publicDir,'snapshots/releases',id,'results/per36/1.json'))).toString(),'{}');
  }finally{await rm(root,{recursive:true,force:true});}
 });
+test('true shooting rejects a stale snapshot and can omit players without usable data', async () => {
+ const original=globalThis.fetch;
+ let payload={snapshotId:id,weight:0.25,players:{1:{comparisons:[]}}};
+ globalThis.fetch=async url=>url==='/true-shooting-preview.json'?Response.json(payload):fixtureFetch(url);
+ try {
+  const data=await loader();
+  assert.deepEqual(await data.loadTrueShooting('1'),{comparisons:[]});
+  assert.equal(await data.loadTrueShooting('2'),null);
+  payload={...payload,snapshotId:'b'.repeat(32)};
+  await assert.rejects((await loader()).loadTrueShooting('1'),/unavailable for this snapshot/);
+ } finally {globalThis.fetch=original;}
+});
