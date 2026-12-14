@@ -33,7 +33,7 @@ export function ComparisonResults({
         <div className="empty" role="status">
           <div className="spinner" />
           <h2>Finding statistical neighbors…</h2>
-          <p>Comparing six statistics standardized within each season.</p>
+          <p>Comparing statistics standardized within each season.</p>
         </div>
       )}
       {error && (
@@ -72,6 +72,9 @@ export function ComparisonResults({
               ))}
             </dl>
           </div>
+          {result.advancedUnavailable && (
+            <p className="method-note">This player doesn’t have all three advanced stats. These matches use the six per-36 stats instead.</p>
+          )}
           <div className="summary">
             <span>
               {result.comparisons.length} closest comparisons{" "}
@@ -83,7 +86,7 @@ export function ComparisonResults({
             <div className="error">
               <h3>No eligible comparisons</h3>
               <p>
-                No eligible historical player seasons have complete, reliable six-stat per-36 profiles.
+                No historical player seasons have the required statistics.
               </p>
             </div>
           )}

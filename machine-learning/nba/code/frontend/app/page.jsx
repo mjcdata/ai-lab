@@ -5,7 +5,7 @@ import { Headline } from "./components/Headline";
 import { SiteFooter } from "./components/SiteFooter";
 import { PlayerSearch } from "./components/PlayerSearch";
 import { ComparisonResults } from "./components/ComparisonResults";
-import { searchPlayers, loadComparisons } from "../lib/data";
+import { searchPlayers, loadComparisons, loadAdvancedPreview } from "../lib/data";
 
 export default function Home() {
   const [query, setQuery] = useState("");
@@ -17,6 +17,7 @@ export default function Home() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const previewEnabled = process.env.NEXT_PUBLIC_NBA_ADVANCED_PREVIEW === "1";
   const [retry, setRetry] = useState(0);
   const resultHeadingRef = useRef(null);
   const focusOnResultRef = useRef(false);
@@ -51,7 +52,15 @@ export default function Home() {
     setError("");
     setResult(null);
     loadComparisons(selected.player_id, mode, controller.signal)
-      .then(setResult)
+      .then(async baseline => {
+        if (!previewEnabled) return baseline;
+        const advanced = await loadAdvancedPreview(selected.player_id, controller.signal);
+        if (!advanced) {
+          return { ...baseline, advancedUnavailable: true };
+        }
+        return { ...baseline, comparisons: advanced.comparisons, candidate_count: advanced.candidateCount };
+      })
+      .then(value => { if (!controller.signal.aborted) setResult(value); })
       .catch((err) => {
         if (err.name !== "AbortError") setError(err.message);
       })
@@ -59,7 +68,7 @@ export default function Home() {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [selected, mode, retry]);
+  }, [selected, mode, retry, previewEnabled]);
   useEffect(() => {
     const heading = resultHeadingRef.current;
     if (!result || !heading || !focusOnResultRef.current) return;
@@ -104,7 +113,7 @@ export default function Home() {
           }}
         />
       </div>
-      <SiteFooter />
+      <SiteFooter advancedPreview={previewEnabled} />
     </main>
   );
 }

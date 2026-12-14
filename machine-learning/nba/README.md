@@ -16,6 +16,8 @@ WORKPLAN.md for the verified release record.
 
 ## Calculation and eligibility
 
+See the [Source data dictionary](DATA_DICTIONARY.md) for all game-log fields and coverage. See [Stat definitions and formulas](STAT_DEFINITIONS.md) for the stats used in rankings and how they are calculated.
+
 `seasonal.py` aggregates each player's regular-season game logs into one player-season, including all teams for traded players. Six-feature per-36 rates use total statistics × 36 / total minutes. Each eligible player-season contributes once to its season's **population** mean and standard deviation (ddof=0). Distances compare the current player's current-season Z-scores against each historical record's own-season Z-scores. A constant feature receives Z=0 and is recorded in the season coverage report.
 
 The five smallest equal-weight Euclidean distances are returned, ordered deterministically by distance, season and player ID. Distinct **player-season records**, including multiple years of the same historical player, are allowed. The selected player's own prior seasons are excluded. No candidate minutes matching is performed. Explanations show all six raw per-36 values, each season's Z-scores and squared-distance contributions, which sum to distance squared.
