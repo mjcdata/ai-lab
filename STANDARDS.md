@@ -15,6 +15,7 @@
 ## Code Standards
 - Give each module one clear responsibility. Apply SOLID where it makes code easier to change or test. Add an abstraction only when it solves a concrete problem.
 - Name files that perform an action with a verb and what it acts on (for example, `calculate_awards.py`). Name data files and templates for what they contain. Follow the language’s naming conventions.
+- Keep business rules that may change in one clearly named configurable value or configuration field. Document its meaning and units, use it consistently in calculations and labels, and test values just below, at, and above boundaries. Avoid scattered hardcoded values.
 - Run the checks relevant to the behavior changed.
 
 ## Skill Standards
